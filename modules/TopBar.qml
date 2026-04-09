@@ -265,6 +265,7 @@ PanelWindow {
             Rectangle {
                 height: 32; radius: root.pillRadius; color: Theme.mantle
                 width: wifiRow.width + 24
+                
                 Row {
                     id: wifiRow
                     anchors.centerIn: parent
@@ -275,6 +276,14 @@ PanelWindow {
                         color: Theme.fg
                         font { family: Theme.font; pixelSize: root.baseFontSize; bold: true }
                         topPadding: root.textNudge
+                    }
+                }
+
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: {
+                        controlCenter.isOpen = !controlCenter.isOpen
                     }
                 }
             }

@@ -18,6 +18,8 @@ PanelWindow {
     onIsOpenChanged: {
         if (isOpen) {
             windowVisible = true
+            searchInput.forceActiveFocus()
+            appFetcher.running = true // Refresh apps list
         }
     }
 
@@ -50,13 +52,18 @@ PanelWindow {
         running: true 
         stdout: SplitParser {
             onRead: data => {
-                var apps = JSON.parse(data)
-                appModel.clear()
-                filteredModel.clear()
-                
-                for (var i = 0; i < apps.length; i++) {
-                    appModel.append(apps[i])
-                    filteredModel.append(apps[i])
+                if (!data || data.trim() === "") return;
+                try {
+                    var apps = JSON.parse(data)
+                    appModel.clear()
+                    filteredModel.clear()
+                    
+                    for (var i = 0; i < apps.length; i++) {
+                        appModel.append(apps[i])
+                        filteredModel.append(apps[i])
+                    }
+                } catch (e) {
+                    console.error("Failed to parse app list JSON:", e)
                 }
             }
         }
